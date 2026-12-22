@@ -138,7 +138,7 @@ Additional plots: [fig4_cluster_attack_rate.png](outputs/figures/fig4_cluster_at
 
 ```text
 SAGIN/
-├── .github/workflows/ci.yml       # GitHub Actions CI (Python 3.9 & 3.11)
+├── .github/workflows/ci.yml       # GitHub Actions CI (Python 3.11 & 3.12)
 ├── configs/default.yaml           # Initial weights, thresholds, seeds, model params
 ├── data/README.md                 # Expected telemetry CSV schema & raw dump guidance
 ├── docs/                          # Architecture, R1–R10 matrix, threat model, reproducibility, refs
