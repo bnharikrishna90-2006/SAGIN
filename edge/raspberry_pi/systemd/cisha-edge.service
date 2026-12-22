@@ -1,0 +1,16 @@
+[Unit]
+Description=CISHA-SAGIN Edge Security Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/cisha-sagin
+EnvironmentFile=/etc/cisha-sagin/node.env
+ExecStart=/usr/bin/python3 /opt/cisha-sagin/edge/raspberry_pi/edge_node.py --node-id ${CISHA_NODE_ID} --role ${CISHA_NODE_ROLE}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

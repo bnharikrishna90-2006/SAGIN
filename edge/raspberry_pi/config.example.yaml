@@ -1,0 +1,10 @@
+# Example configuration for one node of the 4-node Raspberry Pi prototype
+node_id: pi-uav-1
+role: regular_uav # regular_uav | cluster_coordinator | commander | ground_station
+commander_host: 192.168.10.1
+commander_port: 8443
+auth_mode: hmac_sha256 # Switch to aes_gcm after installing cryptography
+max_clock_skew_sec: 5.0
+telemetry_interval_sec: 1.0
+# Load shared key securely via environment variable CISHA_HMAC_KEY_HEX (never commit keys!)
+key_env_var: CISHA_HMAC_KEY_HEX

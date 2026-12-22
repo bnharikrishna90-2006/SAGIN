@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "CISHA-SAGIN: A Risk-Aware Cyber-Immune Framework for Self-Healing Multi-UAV SAGINs"
+message: "If you use this software or reference architecture, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Harikrishna"
+    given-names: "B N"
+    affiliation: "VIT-AP University"
+repository-code: "https://github.com/bnharikrishna90-2006/SAGIN"
+license: MIT
+year: 2026
+keywords:
+  - SAGIN
+  - multi-UAV
+  - cybersecurity
+  - intrusion detection
+  - open-set anomaly detection
+  - reinforcement learning
+  - PPO
+  - self-healing networks
+  - cyber-immune systems

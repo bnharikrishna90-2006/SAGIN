@@ -1,0 +1,322 @@
+{
+  "note": "SYNTHETIC/ILLUSTRATIVE worked examples from Section VI-E of the paper.",
+  "passed": 45,
+  "total": 45,
+  "checks": [
+    {
+      "calculation": "1. Min-max normalization (x=80 in [10,210])",
+      "computed": 0.35,
+      "paper_expected": 0.35,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "2a. K-means initial J_KM",
+      "computed": 0.055,
+      "paper_expected": 0.055,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "2b. K-means updated J_KM",
+      "computed": 0.036667,
+      "paper_expected": 0.0367,
+      "abs_diff": 3.3e-05,
+      "passed": true
+    },
+    {
+      "calculation": "2c. K-means mu_1[0]",
+      "computed": 0.15,
+      "paper_expected": 0.15,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "2d. K-means mu_1[1]",
+      "computed": 0.133333,
+      "paper_expected": 0.133,
+      "abs_diff": 0.000333,
+      "passed": true
+    },
+    {
+      "calculation": "2e. K-means mu_2[0]",
+      "computed": 0.85,
+      "paper_expected": 0.85,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "2f. K-means mu_2[1]",
+      "computed": 0.8,
+      "paper_expected": 0.8,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "3a. XGB sigmoid(1.2)",
+      "computed": 0.768525,
+      "paper_expected": 0.7685,
+      "abs_diff": 2.5e-05,
+      "passed": true
+    },
+    {
+      "calculation": "3b. XGB loss(y=1, a=1.2)",
+      "computed": 0.263282,
+      "paper_expected": 0.2633,
+      "abs_diff": 1.8e-05,
+      "passed": true
+    },
+    {
+      "calculation": "3c. XGB sigmoid(-2.0)",
+      "computed": 0.119203,
+      "paper_expected": 0.1192,
+      "abs_diff": 3e-06,
+      "passed": true
+    },
+    {
+      "calculation": "3d. XGB loss(y=0, a=-2.0)",
+      "computed": 0.126928,
+      "paper_expected": 0.1269,
+      "abs_diff": 2.8e-05,
+      "passed": true
+    },
+    {
+      "calculation": "3e. XGB Omega(T=4, w=[0.8,-0.4,0.3,0.5])",
+      "computed": 4.57,
+      "paper_expected": 4.57,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "4a. Accuracy",
+      "computed": 0.988333,
+      "paper_expected": 0.9883,
+      "abs_diff": 3.3e-05,
+      "passed": true
+    },
+    {
+      "calculation": "4b. Precision",
+      "computed": 0.988987,
+      "paper_expected": 0.989,
+      "abs_diff": 1.3e-05,
+      "passed": true
+    },
+    {
+      "calculation": "4c. Recall",
+      "computed": 0.965591,
+      "paper_expected": 0.9656,
+      "abs_diff": 9e-06,
+      "passed": true
+    },
+    {
+      "calculation": "4d. FPR",
+      "computed": 0.003745,
+      "paper_expected": 0.0037,
+      "abs_diff": 4.5e-05,
+      "passed": true
+    },
+    {
+      "calculation": "4e. F1",
+      "computed": 0.977149,
+      "paper_expected": 0.9771,
+      "abs_diff": 4.9e-05,
+      "passed": true
+    },
+    {
+      "calculation": "4f. MCC",
+      "computed": 0.969443,
+      "paper_expected": 0.9694,
+      "abs_diff": 4.3e-05,
+      "passed": true
+    },
+    {
+      "calculation": "4g. Macro-F1",
+      "computed": 0.984658,
+      "paper_expected": 0.9847,
+      "abs_diff": 4.2e-05,
+      "passed": true
+    },
+    {
+      "calculation": "4h. Balanced Accuracy",
+      "computed": 0.980923,
+      "paper_expected": 0.9809,
+      "abs_diff": 2.3e-05,
+      "passed": true
+    },
+    {
+      "calculation": "5a. H(255)",
+      "computed": 6.118464,
+      "paper_expected": 6.1185,
+      "abs_diff": 3.6e-05,
+      "passed": true
+    },
+    {
+      "calculation": "5b. c(256)",
+      "computed": 10.24474,
+      "paper_expected": 10.2448,
+      "abs_diff": 6e-05,
+      "passed": true
+    },
+    {
+      "calculation": "5c. s_a(E[h]=6)",
+      "computed": 0.666341,
+      "paper_expected": 0.666,
+      "abs_diff": 0.000341,
+      "passed": true
+    },
+    {
+      "calculation": "5d. s_a(E[h]=10)",
+      "computed": 0.508348,
+      "paper_expected": 0.508,
+      "abs_diff": 0.000348,
+      "passed": true
+    },
+    {
+      "calculation": "5e. E[h] threshold for tau_a=0.53 (exact; paper prints 9.31)",
+      "computed": 9.383523,
+      "paper_expected": 9.3835,
+      "abs_diff": 2.3e-05,
+      "passed": true
+    },
+    {
+      "calculation": "6a. 3-term likely attack",
+      "computed": 0.79,
+      "paper_expected": 0.79,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "6b. 3-term congestion",
+      "computed": 0.31,
+      "paper_expected": 0.31,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "6c. 3-term ambiguous",
+      "computed": 0.43,
+      "paper_expected": 0.43,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "7a. 4-term benign link",
+      "computed": 0.07,
+      "paper_expected": 0.07,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "7b. 4-term congestion",
+      "computed": 0.205,
+      "paper_expected": 0.205,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "7c. 4-term known attack",
+      "computed": 0.77,
+      "paper_expected": 0.77,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "7d. 4-term unseen attack",
+      "computed": 0.47,
+      "paper_expected": 0.47,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "7e. 4-term stale telemetry",
+      "computed": 0.22,
+      "paper_expected": 0.22,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "7f. Hard MAC reject overrides R=0.29",
+      "computed": 1.0,
+      "paper_expected": 1.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "8a. Candidate A latency L_A",
+      "computed": 0.75,
+      "paper_expected": 0.75,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "8b. Candidate A score S_A",
+      "computed": 0.7825,
+      "paper_expected": 0.7825,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "8c. Candidate B latency L_B",
+      "computed": 0.5,
+      "paper_expected": 0.5,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "8d. Candidate B score S_B",
+      "computed": 0.77,
+      "paper_expected": 0.77,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "8e. Candidate C latency L_C (rejected)",
+      "computed": 0.0,
+      "paper_expected": 0.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "9a. PPO clip (r=1.3, A=+2)",
+      "computed": 2.4,
+      "paper_expected": 2.4,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "9b. PPO clip (r=1.3, A=-1)",
+      "computed": -1.3,
+      "paper_expected": -1.3,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "10a. PDR (4650/5000)",
+      "computed": 93.0,
+      "paper_expected": 93.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "10b. T_rec (14.4 - 12.0)",
+      "computed": 2.4,
+      "paper_expected": 2.4,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "10c. U_q (1/4)",
+      "computed": 0.25,
+      "paper_expected": 0.25,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "10d. Delta_PDR (95.5 vs 93.0)",
+      "computed": 2.688172,
+      "paper_expected": 2.688172,
+      "abs_diff": 0.0,
+      "passed": true
+    }
+  ]
+}

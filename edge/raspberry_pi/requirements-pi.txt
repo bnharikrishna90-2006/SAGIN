@@ -1,0 +1,5 @@
+numpy>=1.24,<3.0
+PyYAML>=6.0,<7.0
+psutil>=5.9
+# Optional for AES-GCM confidential transport:
+# cryptography>=41.0

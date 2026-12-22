@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Testing / tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+*.key
+*.pem
+!*.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large raw simulation dumps & temporary artifacts
+data/raw/*.csv
+data/raw/*.pcap
+outputs/artifacts/*.joblib
+outputs/artifacts/*.pkl
+outputs/artifacts/*.json
+!outputs/artifacts/.gitkeep
+!outputs/results/*.md
+!outputs/results/*.json
+!outputs/results/*.csv
+!outputs/figures/*.png
+
+# NS-3 build outputs
+simulations/ns3/build/
+simulations/ns3/cmake-cache/

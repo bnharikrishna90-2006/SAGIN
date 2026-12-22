@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install --no-deps -e .
+
+      - name: Run unit and integration tests
+        run: pytest -v
+
+      - name: Verify Section VI-E worked calculations
+        run: python scripts/verify_worked_calculations.py
+
+      - name: Run end-to-end lifecycle demo
+        run: python scripts/run_demo.py
+
+      - name: Run Raspberry Pi edge agent dry-run
+        run: python edge/raspberry_pi/edge_node.py --node-id ci-pi-1 --dry-run

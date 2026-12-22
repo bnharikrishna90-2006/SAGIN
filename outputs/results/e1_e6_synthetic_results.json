@@ -1,0 +1,234 @@
+{
+  "disclaimer": "SYNTHETIC/ILLUSTRATIVE DEMO RESULTS ONLY. Not measured NS-3 simulation or Raspberry Pi hardware results. Paper Table VI entries remain TBD until hardware/NS-3 experiments run.",
+  "reproducibility": {
+    "seed": 42,
+    "versions": {
+      "python": "3.9.6",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "numpy": "2.0.2",
+      "pandas": "2.3.3",
+      "sklearn": "1.6.1",
+      "xgboost": "unavailable (XGBoostError)",
+      "scipy": "1.13.1",
+      "matplotlib": "3.9.4"
+    },
+    "config_version": "0.1.0",
+    "features": [
+      "packetcount",
+      "latency",
+      "throughput",
+      "packetlossrate",
+      "hopcount",
+      "rssi",
+      "battery"
+    ],
+    "classifier_backend": {
+      "E2": "sklearn_hist_gb_fallback",
+      "E3": "sklearn_hist_gb_fallback"
+    },
+    "split_rows": {
+      "train": 1200,
+      "val": 400,
+      "test": 800
+    },
+    "split_scenarios": {
+      "train": 15,
+      "val": 5,
+      "test": 10
+    },
+    "validation_report": {
+      "input_rows": 2400,
+      "output_rows": 2400,
+      "dropped_missing_required": 0,
+      "dropped_non_finite": 0,
+      "dropped_out_of_range": 0,
+      "dropped_invalid_labels": 0,
+      "missing_columns": [],
+      "notes": []
+    },
+    "thresholds": {
+      "xgb_e2_tau_c": 0.32,
+      "xgb_e3_tau_c": 0.34,
+      "isolation_forest_tau_a": 0.6712,
+      "risk_tau_low": 0.35,
+      "risk_tau_high": 0.65
+    },
+    "e2_train_eval_wall_ms": 413.61
+  },
+  "unseen_attack_recall": {
+    "n_unseen_test_rows": 151,
+    "xgb_only": 1.0,
+    "isolation_forest_only": 0.2053,
+    "xgb_union_if": 1.0
+  },
+  "ppo_training_summary": {
+    "episodes": 180,
+    "mean_reward_first_20": 6.335,
+    "mean_reward_last_20": 18.13
+  },
+  "configurations": {
+    "E1": {
+      "name": "Conventional routing (no defense)",
+      "detection": null,
+      "recovery": {
+        "pdr_pct": 75.5,
+        "latency_ms": 97.5,
+        "t_rec_steps": null,
+        "uq_pct": 0.0,
+        "unsafe_attempts": 0.0,
+        "shield_blocks": 0.0
+      }
+    },
+    "E2": {
+      "name": "K-means + XGBoost",
+      "detection": {
+        "n": 800.0,
+        "tp": 193.0,
+        "tn": 574.0,
+        "fp": 33.0,
+        "fn": 0.0,
+        "accuracy": 0.9587,
+        "precision": 0.854,
+        "recall": 1.0,
+        "fpr": 0.0544,
+        "f1": 0.9212,
+        "mcc": 0.8986,
+        "benign_precision": 1.0,
+        "benign_recall": 0.9456,
+        "benign_f1": 0.9721,
+        "macro_f1": 0.9466,
+        "balanced_accuracy": 0.9728,
+        "roc_auc": 0.9644,
+        "pr_auc": 0.9003,
+        "brier": 0.039,
+        "ece": 0.058
+      },
+      "recovery": null
+    },
+    "E3": {
+      "name": "XGBoost (calibrated) + Isolation Forest",
+      "detection": {
+        "n": 800.0,
+        "tp": 193.0,
+        "tn": 568.0,
+        "fp": 39.0,
+        "fn": 0.0,
+        "accuracy": 0.9513,
+        "precision": 0.8319,
+        "recall": 1.0,
+        "fpr": 0.0643,
+        "f1": 0.9082,
+        "mcc": 0.8823,
+        "benign_precision": 1.0,
+        "benign_recall": 0.9357,
+        "benign_f1": 0.9668,
+        "macro_f1": 0.9375,
+        "balanced_accuracy": 0.9679,
+        "roc_auc": 0.9644,
+        "pr_auc": 0.9003,
+        "brier": 0.0398,
+        "ece": 0.0363
+      },
+      "recovery": null
+    },
+    "E4": {
+      "name": "Hybrid coordination + deterministic rules + shield",
+      "detection": {
+        "n": 800.0,
+        "tp": 193.0,
+        "tn": 568.0,
+        "fp": 39.0,
+        "fn": 0.0,
+        "accuracy": 0.9513,
+        "precision": 0.8319,
+        "recall": 1.0,
+        "fpr": 0.0643,
+        "f1": 0.9082,
+        "mcc": 0.8823,
+        "benign_precision": 1.0,
+        "benign_recall": 0.9357,
+        "benign_f1": 0.9668,
+        "macro_f1": 0.9375,
+        "balanced_accuracy": 0.9679,
+        "roc_auc": 0.9644,
+        "pr_auc": 0.9003,
+        "brier": 0.0398,
+        "ece": 0.0363
+      },
+      "recovery": {
+        "pdr_pct": 93.0,
+        "latency_ms": 45.5,
+        "t_rec_steps": 1.8,
+        "uq_pct": 0.0,
+        "unsafe_attempts": 0.0,
+        "shield_blocks": 0.0
+      }
+    },
+    "E5": {
+      "name": "Hybrid coordination + PPO + safety shield",
+      "detection": {
+        "n": 800.0,
+        "tp": 193.0,
+        "tn": 568.0,
+        "fp": 39.0,
+        "fn": 0.0,
+        "accuracy": 0.9513,
+        "precision": 0.8319,
+        "recall": 1.0,
+        "fpr": 0.0643,
+        "f1": 0.9082,
+        "mcc": 0.8823,
+        "benign_precision": 1.0,
+        "benign_recall": 0.9357,
+        "benign_f1": 0.9668,
+        "macro_f1": 0.9375,
+        "balanced_accuracy": 0.9679,
+        "roc_auc": 0.9644,
+        "pr_auc": 0.9003,
+        "brier": 0.0398,
+        "ece": 0.0363
+      },
+      "recovery": {
+        "pdr_pct": 92.0,
+        "latency_ms": 44.5,
+        "t_rec_steps": 1.1,
+        "uq_pct": 0.0,
+        "unsafe_attempts": 0.0,
+        "shield_blocks": 27.0
+      }
+    },
+    "E6": {
+      "name": "Complete CISHA-SAGIN (synthetic demo)",
+      "detection": {
+        "n": 800.0,
+        "tp": 193.0,
+        "tn": 572.0,
+        "fp": 35.0,
+        "fn": 0.0,
+        "accuracy": 0.9563,
+        "precision": 0.8465,
+        "recall": 1.0,
+        "fpr": 0.0577,
+        "f1": 0.9169,
+        "mcc": 0.8931,
+        "benign_precision": 1.0,
+        "benign_recall": 0.9423,
+        "benign_f1": 0.9703,
+        "macro_f1": 0.9436,
+        "balanced_accuracy": 0.9712,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0576,
+        "ece": 0.1627
+      },
+      "recovery": {
+        "pdr_pct": 92.0,
+        "latency_ms": 44.5,
+        "t_rec_steps": 1.1,
+        "uq_pct": 0.0,
+        "unsafe_attempts": 0.0,
+        "shield_blocks": 27.0
+      }
+    }
+  }
+}

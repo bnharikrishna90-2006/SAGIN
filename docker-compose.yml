@@ -1,0 +1,21 @@
+services:
+  cisha-demo:
+    build: .
+    container_name: cisha-sagin-demo
+    env_file:
+      - .env.example
+    volumes:
+      - ./outputs:/app/outputs
+    command: python scripts/run_demo.py
+
+  cisha-experiments:
+    build: .
+    container_name: cisha-sagin-experiments
+    env_file:
+      - .env.example
+    volumes:
+      - ./outputs:/app/outputs
+    command: >
+      sh -c "python scripts/verify_worked_calculations.py &&
+             python scripts/run_experiments.py &&
+             python scripts/generate_figures.py"
