@@ -118,6 +118,23 @@ Generated with `seed=42`, stratified leakage-free `scenario_id` splits (`15 trai
 
 *`†` = Synthetic illustrative value from the paper's Fig. 6 confusion matrix (`TP=449, TN=1330, FP=5, FN=16`). `TBD` = Pending NS-3 and 4-node Raspberry Pi experiments.*
 
+## RAMRL-CMDP Reinforcement Learning Paper Package
+
+Full multi-agent constrained PPO-Lagrangian extension (`src/cisha_sagin/recovery/ramrl.py`, `scripts/run_rl_study.py`):
+
+- **Compiled PDF:** [paper/CISHA_SAGIN_RL_Complete.pdf](paper/CISHA_SAGIN_RL_Complete.pdf) (4 pages)
+- **Markdown manuscript:** [paper/CISHA_SAGIN_RL_COMPLETE.md](paper/CISHA_SAGIN_RL_COMPLETE.md)
+- **Overleaf / IEEEtran LaTeX:** [paper/cisha_sagin_rl_enhanced.tex](paper/cisha_sagin_rl_enhanced.tex)
+- **Results (5 seeds, synthetic CMDP):** [outputs/results/rl_study_summary.md](outputs/results/rl_study_summary.md) · **Worked RL math (9/9):** [outputs/results/rl_worked_calculations.json](outputs/results/rl_worked_calculations.json)
+
+| Multi-Seed Learning Curves (Fig. 10) | E1 vs E4 vs E5a–c vs E6 Ablation (Fig. 11) |
+|---|---|
+| ![Fig 10](outputs/figures/rl_learning_curves.png) | ![Fig 11](outputs/figures/rl_ablation_comparison.png) |
+
+| E6 Action Distribution (Fig. 12) | Worked PPO Clipping (Fig. 13) |
+|---|---|
+| ![Fig 12](outputs/figures/rl_action_distribution.png) | ![Fig 13](outputs/figures/rl_worked_example.png) |
+
 ## Generated Companion Figures (Synthetic)
 
 | K-Means Network-State Clustering (Fig. 3) | Known-Attack Metrics (Fig. 6) |

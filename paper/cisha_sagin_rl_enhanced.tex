@@ -1,0 +1,121 @@
+% =============================================================================
+% CISHA-SAGIN Reinforcement Learning Extension (IEEEtran-Compatible Source)
+% Drop directly into your Overleaf paper after Section V-F, VI-E, and VI-F.
+% Author: B N Harikrishna (VIT-AP University)
+% NOTE: All reported CMDP metrics are SYNTHETIC Python simulation outputs.
+%       NS-3 and Raspberry Pi hardware measurements remain TBD in Table VI.
+% =============================================================================
+
+\subsection{G. Constrained Multi-Agent Reinforcement Learning (RAMRL-CMDP)}
+
+While Sections~V-C--V-F produce calibrated known-attack probabilities,
+open-set anomaly scores, and four-term fused risk estimates $R_i(t)$,
+translating those signals into safe autonomous recovery across interacting
+UAVs requires a formal sequential decision-making formulation. We model
+multi-UAV self-healing as a Constrained Markov Decision Process (CMDP)
+\begin{equation}
+\mathcal{M}_c = (\mathcal{N}, \mathcal{S}, \mathcal{O}, \mathcal{A}, P, R, C, \gamma, d),
+\end{equation}
+where $\mathcal{N} = \{1,\dots,N\}$ denotes the cooperative aerial agents
+($N = 4$ in the prototype study), $\gamma = 0.99$ is the discount factor,
+and $d = 0.08$ is the per-episode mean safety-cost budget.
+
+\textbf{Observation Space.} At each window $t$, agent $i$ observes a
+normalized local-plus-coordinator vector $o_i(t) \in [0,1]^8$:
+\begin{equation}
+o_i(t) = \bigl[p_i(t),\, s_i(t),\, R_i(t),\, \tilde{h}_i(t),\,
+r_i^{\mathrm{alt}}(t),\, v_i^{\mathrm{e2e}}(t),\, b_i(t),\, q_i(t)\bigr],
+\end{equation}
+capturing calibrated attack probability $p_i$, Isolation Forest anomaly score
+$s_i$, four-term risk $R_i$ (Eq.~18), normalized persistence streak
+$\tilde{h}_i = \min(1, h_i^{\mathrm{streak}}/h_{\mathrm{req}})$, trusted
+alternate-route indicator $r_i^{\mathrm{alt}}$, end-to-end verification flag
+$v_i^{\mathrm{e2e}}$, normalized battery $b_i$, and benign congestion cue $q_i$.
+
+\textbf{Discrete Action Space.} Each agent proposes one action from
+$\mathcal{A} = \{\text{NO\_OP},\, \text{ENHANCED\_MONITOR},\, \text{RATE\_LIMIT},\,
+\text{REROUTE},\, \text{REQUEST\_CONFIRMATION},\, \text{QUARANTINE\_NODE}\}$.
+
+\textbf{Multi-Objective Reward Function.} To balance delivery reliability,
+delay, energy, verified healing, and false-quarantine resistance:
+\begin{equation}
+r_{i,t} = \alpha_{\mathrm{pdr}}\,\mathrm{PDR}_{i,t}
+        - \alpha_{\mathrm{lat}}\,\hat{D}_{i,t}
+        - \alpha_{\mathrm{eng}}\,e_{i,t}
+        + \alpha_{\mathrm{heal}}\,g_{i,t}^{\mathrm{heal}}
+        - \alpha_{\mathrm{fp}}\,g_{i,t}^{\mathrm{fp}}
+        - \alpha_{\mathrm{ch}}\,g_{i,t}^{\mathrm{ch}},
+\end{equation}
+with initial parameters $\alpha_{\mathrm{pdr}}=1.5$, $\alpha_{\mathrm{lat}}=0.6$,
+$\alpha_{\mathrm{eng}}=0.2$, $\alpha_{\mathrm{heal}}=3.0$, $\alpha_{\mathrm{fp}}=3.5$,
+$\alpha_{\mathrm{ch}}=0.15$, and $\hat{D}_{i,t} = \mathrm{clip}(D_{i,t}/180\,\text{ms}, 0, 1.5)$.
+
+\textbf{Safety Cost Function.} Soft constraint violations are scored independently:
+\begin{equation}
+c_{i,t} = \mathbf{1}\!\left[\text{quarantine w/o } (h^{\mathrm{streak}}\!\ge h_{\mathrm{req}}
+          \land r_i^{\mathrm{alt}}\!=1 \land v_i^{\mathrm{e2e}}\!=1)\right]
+        + \mathbf{1}\!\left[\text{benign quarantined}\right]
+        + 0.5\,\mathbf{1}\!\left[\text{unsafe reroute}\right].
+\end{equation}
+
+\textbf{CTDE PPO-Lagrangian Update and Hard Safety Shield.}
+Under Centralized Training with Decentralized Execution (CTDE), all UAV agents
+share actor $\pi_\theta(a|o)$ and dual critics $V_{\phi_R}(o), V_{\phi_C}(o)$.
+Generalized Advantage Estimates $\hat{A}_t^R$ and $\hat{A}_t^C$ use TD residual
+\begin{equation}
+\delta_t = r_t + \gamma (1 - d_t) V(o_{t+1}) - V(o_t),
+\end{equation}
+combined via the non-negative Lagrangian multiplier $\lambda_k$:
+\begin{equation}
+\hat{A}_t^{\mathrm{lag}} = \tilde{A}_t^{R} - \lambda_k \hat{A}_t^{C}, \qquad
+\lambda_{k+1} = \mathrm{clip}\!\left(\lambda_k + \eta_\lambda(\bar{J}_C - d),\, 0,\, \lambda_{\max}\right).
+\end{equation}
+Policy updates maximize the clipped surrogate objective
+$L^{\mathrm{CLIP}}(\theta) = \mathbb{E}_t[\min(r_t\hat{A}_t^{\mathrm{lag}},\,
+\mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon)\hat{A}_t^{\mathrm{lag}})]$ with
+$\varepsilon = 0.2$ and gradient-norm clipping \emph{after} batch averaging.
+Before actuation, every proposed action passes the independent deterministic
+Safety Shield $\mathcal{S}_{\mathrm{safe}}(o_i, a_i)$ enforcing Algorithm~1,
+RBAC (Table~IV), leadership epoch, battery reserve, and MAC verification.
+
+% \textbf{Worked RL Calculations (Section VI-E Additions 9a--9i):}
+% 9a) Verified heal reward: 1.5(0.96) - 0.6(33/180) - 0.2(0.18) + 3.0(1.2) = 4.8940
+% 9b) Congestion rate-limit reward: 1.5(0.90) - 0.6(72/180) - 0.2(0.10) + 3.0(0.35) = 2.1400
+% 9c) Premature quarantine cost = 1.0000
+% 9d) Verified quarantine cost = 0.0000
+% 9e) Benign quarantine cost = 1.0000
+% 9f) GAE 1-step TD error (r=2.494, V_t=1.20, V_{t+1}=1.50, gamma=0.99) = 2.7790
+% 9g) PPO clip (r_t=1.3, A_t=+2, eps=0.2) = 2.4000
+% 9h) PPO clip (r_t=1.3, A_t=-1, eps=0.2) = -1.3000
+% 9i) Dual update (lambda_0=0.50, J_C=0.14, d=0.02, eta=0.50) = 0.5600
+
+\begin{table}[t]
+\centering
+\caption{Multi-Seed RAMRL-CMDP Ablation Results (5 Seeds, Mean $\pm$ Std; \emph{Synthetic Python CMDP Simulation --- Not NS-3 or Hardware Measurements})}
+\label{tab:ramrl_ablation}
+\begin{tabular}{lccccccc}
+\hline
+\textbf{ID} & \textbf{Method} & \textbf{PDR (\%)} & \textbf{Lat. (ms)} & \textbf{$T_{\mathrm{rec}}$} & \textbf{$U_q$ (\%)} & \textbf{Raw V.} & \textbf{Exec. V.} \\
+\hline
+E1  & Conventional routing (no defense) & $76.8\pm1.0$ & $92.5\pm2.6$ & -- & $0.0\pm0.0$ & 0.0 & \textbf{0.0} \\
+E4  & Deterministic rules + shield      & $94.5\pm0.3$ & $42.9\pm1.7$ & $1.50\pm0.04$ & $0.0\pm0.0$ & 0.0 & \textbf{0.0} \\
+E5a & Unconstrained PPO (no Lag/shield) & $90.7\pm0.4$ & $50.7\pm2.0$ & $1.67\pm1.02$ & $0.0\pm0.0$ & 301.0 & \textbf{301.0} \\
+E5b & PPO-Lagrangian (soft, no shield)  & $87.6\pm4.8$ & $61.8\pm16.1$ & $2.04\pm1.80$ & $0.0\pm0.0$ & 42.6 & \textbf{42.6} \\
+E5c & Constrained PPO + safety shield   & $83.0\pm7.6$ & $74.6\pm23.1$ & $0.47\pm0.58$ & $0.0\pm0.0$ & 39.2 & \textbf{0.0} \\
+E6  & Full RAMRL CISHA-SAGIN            & $84.0\pm6.8$ & $73.5\pm22.4$ & $0.47\pm0.58$ & $0.0\pm0.0$ & 37.2 & \textbf{0.0} \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Key Finding and Honest Limitation.} Adding the Lagrangian dual penalty
+reduces unsafe proposals by 85.8\% ($301.0 \rightarrow 42.6$), while soft
+constraints alone still permit residual unsafe executions ($42.6$ per 40 eval
+episodes). Coupling PPO-Lagrangian with the independent hard Safety Shield
+(E5c, E6) eliminates executed violations completely ($\mathbf{0.0}$) and cuts
+time-to-first-verified-route ($T_{\mathrm{rec}}$) from $1.50$ to $0.47$ steps.
+However, in this well-specified synthetic CMDP, deterministic rules (E4)
+retain higher PDR ($94.5\%$ vs.\ $84.0\%$) and lower latency ($42.9$\,ms vs.\
+$73.5$\,ms) than scratch-initialized PPO trained for 220 episodes---directly
+motivating the retained deterministic fallback/shield architecture and pointing
+to behavior-cloning warm-start plus larger-scale PyTorch/NS-3 training as
+priority future work.

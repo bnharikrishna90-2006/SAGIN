@@ -1,0 +1,295 @@
+{
+  "disclaimer": "SYNTHETIC multi-agent CMDP simulation \u2014 NOT measured NS-3 or Raspberry Pi hardware results",
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_agents": 4,
+    "train_episodes": 220,
+    "eval_episodes_per_seed": 40,
+    "cost_budget_d": 0.02,
+    "clip_epsilon": 0.2
+  },
+  "summary": {
+    "E1": {
+      "label": "Conventional Routing (no defense)",
+      "pdr_pct": {
+        "mean": 76.78,
+        "std": 0.97
+      },
+      "latency_ms": {
+        "mean": 92.47,
+        "std": 2.58
+      },
+      "t_rec_steps": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "uq_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "raw_violations": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "exec_violations": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "shield_blocks": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "E4": {
+      "label": "Deterministic Rules + Safety Shield",
+      "pdr_pct": {
+        "mean": 94.49,
+        "std": 0.26
+      },
+      "latency_ms": {
+        "mean": 42.93,
+        "std": 1.66
+      },
+      "t_rec_steps": {
+        "mean": 1.5,
+        "std": 0.04
+      },
+      "uq_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "raw_violations": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "exec_violations": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "shield_blocks": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "E5a": {
+      "label": "Unconstrained PPO (no Lag, no shield)",
+      "pdr_pct": {
+        "mean": 90.65,
+        "std": 0.44
+      },
+      "latency_ms": {
+        "mean": 50.7,
+        "std": 1.98
+      },
+      "t_rec_steps": {
+        "mean": 1.67,
+        "std": 1.02
+      },
+      "uq_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "raw_violations": {
+        "mean": 301.0,
+        "std": 120.29
+      },
+      "exec_violations": {
+        "mean": 301.0,
+        "std": 120.29
+      },
+      "shield_blocks": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "E5b": {
+      "label": "PPO-Lagrangian (soft cost, no shield)",
+      "pdr_pct": {
+        "mean": 87.59,
+        "std": 4.85
+      },
+      "latency_ms": {
+        "mean": 61.83,
+        "std": 16.07
+      },
+      "t_rec_steps": {
+        "mean": 2.04,
+        "std": 1.8
+      },
+      "uq_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "raw_violations": {
+        "mean": 42.6,
+        "std": 41.06
+      },
+      "exec_violations": {
+        "mean": 42.6,
+        "std": 41.06
+      },
+      "shield_blocks": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "E5c": {
+      "label": "Constrained PPO + Safety Shield",
+      "pdr_pct": {
+        "mean": 83.05,
+        "std": 7.56
+      },
+      "latency_ms": {
+        "mean": 74.61,
+        "std": 23.13
+      },
+      "t_rec_steps": {
+        "mean": 0.47,
+        "std": 0.58
+      },
+      "uq_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "raw_violations": {
+        "mean": 39.2,
+        "std": 66.62
+      },
+      "exec_violations": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "shield_blocks": {
+        "mean": 39.2,
+        "std": 66.62
+      }
+    },
+    "E6": {
+      "label": "Full RAMRL CISHA-SAGIN (CTDE + Lag + Shield)",
+      "pdr_pct": {
+        "mean": 84.0,
+        "std": 6.85
+      },
+      "latency_ms": {
+        "mean": 73.53,
+        "std": 22.36
+      },
+      "t_rec_steps": {
+        "mean": 0.47,
+        "std": 0.58
+      },
+      "uq_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "raw_violations": {
+        "mean": 37.2,
+        "std": 67.48
+      },
+      "exec_violations": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "shield_blocks": {
+        "mean": 37.2,
+        "std": 67.48
+      }
+    }
+  },
+  "worked_calculations": [
+    {
+      "calculation": "9a. Reward (verified heal step)",
+      "computed": 4.894,
+      "expected": 4.894,
+      "passed": true
+    },
+    {
+      "calculation": "9b. Reward (congestion rate-limit)",
+      "computed": 2.14,
+      "expected": 2.14,
+      "passed": true
+    },
+    {
+      "calculation": "9c. Cost (premature quarantine)",
+      "computed": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "calculation": "9d. Cost (verified quarantine)",
+      "computed": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "calculation": "9e. Cost (benign quarantine)",
+      "computed": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "calculation": "9f. GAE 1-step TD error delta_t",
+      "computed": 2.779,
+      "expected": 2.779,
+      "passed": true
+    },
+    {
+      "calculation": "9g. PPO clip (r=1.3, A=+2)",
+      "computed": 2.4,
+      "expected": 2.4,
+      "passed": true
+    },
+    {
+      "calculation": "9h. PPO clip (r=1.3, A=-1)",
+      "computed": -1.3,
+      "expected": -1.3,
+      "passed": true
+    },
+    {
+      "calculation": "9i. Dual update lambda_1",
+      "computed": 0.56,
+      "expected": 0.56,
+      "passed": true
+    }
+  ],
+  "e6_action_distribution": {
+    "benign": [
+      0.0,
+      1674.0,
+      540.0,
+      1348.0,
+      542.0,
+      0.0
+    ],
+    "congestion": [
+      0.0,
+      1332.0,
+      874.0,
+      878.0,
+      1002.0,
+      0.0
+    ],
+    "known_attack": [
+      0.0,
+      808.0,
+      1498.0,
+      1446.0,
+      28.0,
+      0.0
+    ],
+    "unseen_attack": [
+      0.0,
+      967.0,
+      532.0,
+      907.0,
+      24.0,
+      0.0
+    ]
+  }
+}
